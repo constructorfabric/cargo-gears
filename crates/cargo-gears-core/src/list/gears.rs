@@ -296,22 +296,16 @@ fn listed_system_module(
         latest_version: metadata.map(|metadata| metadata.latest_version.clone()),
         metadata: None,
         used: Some(used),
-        features: metadata
-            .map(|metadata| metadata.features.clone())
-            .unwrap_or_default(),
-        deps: metadata
-            .map(|metadata| metadata.deps.clone())
-            .unwrap_or_default(),
-        capabilities: metadata
-            .map(|metadata| {
-                metadata
-                    .capabilities
-                    .iter()
-                    .map(ToString::to_string)
-                    .chain(metadata.provisions.iter().map(ToString::to_string))
-                    .collect()
-            })
-            .unwrap_or_default(),
+        features: metadata.map_or_else(Vec::new, |metadata| metadata.features.clone()),
+        deps: metadata.map_or_else(Vec::new, |metadata| metadata.deps.clone()),
+        capabilities: metadata.map_or_else(Vec::new, |metadata| {
+            metadata
+                .capabilities
+                .iter()
+                .map(ToString::to_string)
+                .chain(metadata.provisions.iter().map(ToString::to_string))
+                .collect()
+        }),
         manifest_dir: None,
     }
 }

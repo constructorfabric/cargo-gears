@@ -401,9 +401,9 @@ fn patterns(library: &dyn TableLike) -> Vec<&str> {
     if let Some(pattern) = item.as_str() {
         return vec![pattern];
     }
-    item.as_array()
-        .map(|array| array.iter().filter_map(Value::as_str).collect())
-        .unwrap_or_default()
+    item.as_array().map_or_else(Vec::new, |array| {
+        array.iter().filter_map(Value::as_str).collect()
+    })
 }
 
 /// Whether `git` names [`LINTS_GIT_URL`], with or without a trailing `/` or `.git`.
