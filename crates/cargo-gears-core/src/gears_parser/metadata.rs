@@ -128,13 +128,12 @@ pub fn get_dependencies<S: std::hash::BuildHasher>(
             let features = resolve_nodes
                 .as_ref()
                 .and_then(|nodes| nodes.get(&pkg.id))
-                .map(|node| {
+                .map_or_else(BTreeSet::new, |node| {
                     node.features
                         .iter()
                         .map(ToString::to_string)
                         .collect::<BTreeSet<_>>()
-                })
-                .unwrap_or_default();
+                });
             // For workspace-local crates (no registry source), carry the crate
             // path so the generated server depends on the *same* local build
             // rather than a same-versioned copy from crates.io. Two builds of a

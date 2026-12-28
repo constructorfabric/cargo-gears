@@ -52,12 +52,11 @@ impl FeaturesParams {
         let features = doc
             .get("features")
             .and_then(|v| v.as_table())
-            .map(|t| {
+            .map_or_else(Vec::new, |t| {
                 let mut keys: Vec<&str> = t.keys().map(String::as_str).collect();
                 keys.sort_unstable();
                 keys
-            })
-            .unwrap_or_default();
+            });
 
         match self.format {
             crate::common::OutputFormat::Table => {
